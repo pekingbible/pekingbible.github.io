@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pekingbible.github.io/sitemap.xml

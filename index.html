@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>北京官話譯本 逐節朗讀｜Peking Mandarin Bible</title>
+<meta name="description" content="北京官話譯本（新約 1872、舊約 1874）線上聖經：新舊約 66 卷，每一節都能朗讀，可整章連續播放、搜尋、加書籤、離線閱讀。Peking Mandarin Bible with verse-by-verse read-aloud.">
+<link rel="canonical" href="https://pekingbible.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pekingbible.github.io/">
+<meta property="og:title" content="北京官話譯本 逐節朗讀">
+<meta property="og:description" content="北京官話譯本線上聖經，每一節都能朗讀。">
+<meta property="og:image" content="https://pekingbible.github.io/icon-512.png">
+<meta name="theme-color" content="#2c4a75">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北京官話譯本">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand" aria-label="回首頁"><span class="b-zh">北京官話譯本</span><span class="b-en">Peking Mandarin Bible</span></a>
+  <nav class="topnav">
+    <button id="installBtn" class="install-btn" type="button" hidden>安裝</button>
+    <a href="#/search" class="nav2">搜尋</a>
+    <a href="#/bookmarks" class="nav2">書籤</a>
+    <a href="#/settings" class="nav2">設定</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"><section><h1>北京官話譯本</h1><p>北京官話譯本（新約 1872 年、舊約 1874 年）線上聖經：新舊約 66 卷，每一節都能朗讀，也能整章連續播放、搜尋、加書籤、離線閱讀。</p><noscript><p>請開啟 JavaScript。</p></noscript></section></main>
+<div class="playerbar" id="playerbar" hidden>
+  <div class="pb-label" id="pbLabel"></div>
+  <button class="pb-btn" id="pbPause" type="button" aria-label="暫停"></button>
+  <button class="pb-btn" id="pbStop" type="button" aria-label="停止"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6h12v12H6z" fill="currentColor"/></svg></button>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

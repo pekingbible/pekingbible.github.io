@@ -1,0 +1,16 @@
+{
+  "name": "北京官話譯本 逐節朗讀",
+  "short_name": "北京官話譯本",
+  "description": "北京官話譯本線上聖經，每一節都能朗讀。Peking Mandarin Bible with verse-by-verse read-aloud.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#2c4a75",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
