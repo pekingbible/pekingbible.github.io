@@ -1,6 +1,6 @@
 'use strict';
 /* 北京官話譯本 逐節朗讀 — 主程式 */
-const APP_VER = 'v1.002';  // 版本編號：v1.XXX，遇到 13 跳過
+const APP_VER = 'v1.003';  // 版本編號：v1.XXX，遇到 13 跳過
 const FHL = 'https://bible.fhl.net/json/qb.php';   // 信望愛聖經 API（北京官話譯本 version=pmb，開放下載）
 const VERSION = 'pmb';
 const TOTAL_CHAPTERS = BOOKS.reduce((s, b) => s + b[2], 0);
@@ -97,13 +97,13 @@ function pieces(t) {
 
 /* ---------- 播放器 ---------- */
 const player = {
-  queue: [], idx: -1, label: '', paused: false, token: 0, chainOk: false,
+  queue: [], idx: -1, label: '', paused: false, token: 0, chainOk: false, bookOnly: -1,
   current() { return this.idx >= 0 ? this.queue[this.idx] : null; },
-  start(items, label, chainOk) {
+  start(items, label, chainOk, bookOnly = -1) {
     this.stop(true);
     if (!window.speechSynthesis) { toast('這個瀏覽器不支援語音朗讀。'); return; }
     if (!zhVoices().length) toast('這台裝置沒有找到國語語音，請到系統設定安裝中文語音。', 5000);
-    this.queue = items; this.idx = 0; this.label = label; this.paused = false; this.chainOk = !!chainOk;
+    this.queue = items; this.idx = 0; this.label = label; this.paused = false; this.chainOk = !!chainOk; this.bookOnly = bookOnly;
     $('#playerbar').hidden = false; this.playCur();
   },
   async playCur() {
@@ -131,9 +131,11 @@ const player = {
     if (this.idx + 1 < this.queue.length) { this.idx++; return this.playCur(); }
     const it = this.current();
     // 整章播完：設定裡有勾「接著播下一章」就繼續
-    if (this.chainOk && settings.chain && it) {
+    // 播放整卷：一直播到這一卷最後一章
+    const wholeBook = this.bookOnly >= 0 && it && it.b === this.bookOnly;
+    if (it && (wholeBook || (this.chainOk && settings.chain))) {
       const n = nextChap(it.b, it.c);
-      if (n) {
+      if (n && (!wholeBook || n[0] === this.bookOnly)) {
         try {
           const ch = await getChapter(n[0], n[1]);
           this.queue = ch.filter(x => x.say).map(x => ({ b: n[0], c: n[1], v: x.v })); this.idx = 0; this.label = refLabel(n[0], n[1]);
@@ -220,9 +222,18 @@ function renderHome() {
 function renderBook(b) {
   currentView = { name: 'book', b };
   const [ab, full, n] = BOOKS[b];
-  view().innerHTML = `<h1>${esc(full)}</h1><p class="muted">共 ${n} 章，選一章開始讀。</p>
+  view().innerHTML = `<h1>${esc(full)}</h1>
+    <div class="chap-tools"><button class="btn" id="playBook" type="button">${ICON.play} 播放整卷（${n} 章）</button></div>
+    <p class="muted">共 ${n} 章，選一章開始讀；或按上面的按鈕，從第 1 章一直唸到最後一章。</p>
     <div class="cgrid">${Array.from({ length: n }, (_, i) => `<a href="#/c/${b}/${i + 1}">${i + 1}</a>`).join('')}</div>
     <p style="margin-top:16px"><a class="btn ghost" href="#/">‹ 全部書卷</a></p>`;
+  $('#playBook').onclick = async () => {
+    try {
+      const ch = await getChapter(b, 1);
+      location.hash = `#/c/${b}/1`;
+      player.start(ch.filter(x => x.say).map(x => ({ b, c: 1, v: x.v })), refLabel(b, 1), true, b);
+    } catch (e) { toast(e.message); }
+  };
   window.scrollTo(0, 0);
 }
 

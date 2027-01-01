@@ -1,5 +1,5 @@
 // 離線支援：app 本身先用網路、沒網路用存檔（經文存在 IndexedDB）
-const VERSION = 'v1.002';
+const VERSION = 'v1.003';
 const SHELL = 'shell-' + VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'books.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
