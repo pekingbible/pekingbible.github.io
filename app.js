@@ -1,6 +1,6 @@
 'use strict';
 /* 北京官話譯本 逐節朗讀 — 主程式 */
-const APP_VER = 'v1.003';  // 版本編號：v1.XXX，遇到 13 跳過
+const APP_VER = 'v1.004';  // 版本編號：v1.XXX，遇到 13 跳過
 const FHL = 'https://bible.fhl.net/json/qb.php';   // 信望愛聖經 API（北京官話譯本 version=pmb，開放下載）
 const VERSION = 'pmb';
 const TOTAL_CHAPTERS = BOOKS.reduce((s, b) => s + b[2], 0);
@@ -160,7 +160,7 @@ const player = {
 };
 function updateBar() {
   const it = player.current(); if (!it) return;
-  $('#pbLabel').textContent = `${refLabel(it.b, it.c, it.v)}${player.queue.length > 1 ? ` · ${player.idx + 1}/${player.queue.length}` : ''}`;
+  $('#pbLabel').innerHTML = `<span>${esc(refLabel(it.b, it.c, it.v))}${player.queue.length > 1 ? ` · ${player.idx + 1}/${player.queue.length}` : ''}</span>`;
   $('#pbPause').innerHTML = player.paused ? ICON.play20 : ICON.pause20;
   if ('mediaSession' in navigator) try {
     navigator.mediaSession.metadata = new MediaMetadata({ title: refLabel(it.b, it.c, it.v), artist: '北京官話譯本' });
@@ -168,6 +168,13 @@ function updateBar() {
   } catch (e) { }
 }
 $('#pbPause').onclick = () => player.pause();
+// 點左下角正在播放的經節：回到那一節
+$('#pbLabel').onclick = () => {
+  const it = player.current(); if (!it) return;
+  if (currentView.name === 'chapter' && currentView.b === it.b && currentView.c === it.c) {
+    const el = document.getElementById('v' + it.v); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  } else location.hash = `#/c/${it.b}/${it.c}/${it.v}`;
+};
 $('#pbStop').onclick = () => player.stop();
 try {
   navigator.mediaSession.setActionHandler('play', () => { if (player.paused) player.pause(); });

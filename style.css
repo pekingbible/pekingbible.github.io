@@ -147,3 +147,8 @@ mark { background: var(--hit); color: inherit; }
 .progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; }
 .progress div { height: 100%; background: var(--accent); width: 0; }
 .chap-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+
+/* 左下角正在播放的經節：可以點，回到那一節 */
+button.pb-label { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; text-align: left; padding: 6px 0; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+button.pb-label::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.07A7 7 0 0 0 13 5.07V3h-2v2.07A7 7 0 0 0 5.07 11H3v2h2.07A7 7 0 0 0 11 18.93V21h2v-2.07A7 7 0 0 0 18.93 13H21z'/%3E%3C/svg%3E") center/contain no-repeat; }
+button.pb-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
