@@ -1,6 +1,6 @@
 'use strict';
 /* 北京官話譯本 逐節朗讀 — 主程式 */
-const APP_VER = 'v1.001';  // 版本編號：v1.XXX，遇到 13 跳過
+const APP_VER = 'v1.002';  // 版本編號：v1.XXX，遇到 13 跳過
 const FHL = 'https://bible.fhl.net/json/qb.php';   // 信望愛聖經 API（北京官話譯本 version=pmb，開放下載）
 const VERSION = 'pmb';
 const TOTAL_CHAPTERS = BOOKS.reduce((s, b) => s + b[2], 0);
@@ -50,7 +50,7 @@ function parseVerse(raw) {
   let t = String(raw || '').trim(), head = '';
   t = t.replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, (m, h) => { head += (head ? '　' : '') + h.replace(/<[^>]+>/g, '').trim(); return ''; }).trim();
   const html = esc(t.replace(/<(?!\/?u>)[^>]+>/gi, '')).replace(/&lt;(\/?)u&gt;/g, '<$1u>');
-  const say = t.replace(/<[^>]+>/g, '').replace(/\s+/g, '').trim();
+  const say = t.replace(/<[^>]+>/g, '').replace(/[○〇]/g, '').replace(/\s+/g, '').trim();   // ○ 是原書分段記號，不念
   return { head, html, say };
 }
 const memCache = new Map();
